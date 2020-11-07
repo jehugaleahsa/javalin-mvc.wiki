@@ -9,3 +9,33 @@ public ActionResult getGreeting(String name, int age) {
     return new ContentResult("Hello, " + name + "! You are " + age + " years old!");
 }
 ```
+
+At compile time I can generate a handful of helper methods:
+
+```java
+private static int getInteger(String value) {
+    try {
+        return Integer.parse(value);
+    } catch (NumberFormatException ex) {
+        return 0;
+    }
+}
+
+private static String getHeader(HttpRequest request, String key) {
+    return request.getHeader(key);
+}
+
+// ... and other value source getters
+
+private static String getValue(HttpRequest request, String key) {
+    if (request.hasHeader(key)) {
+        return request.getHeader(key);
+    } /** Other value source getters **/
+    else {
+        return null;
+    }
+}
+
+// ... and then call the controller method
+ActionResult result = controller.getGreeting(getValue(request, "name"), getInteger(getValue(request, "age")));
+```
