@@ -39,3 +39,9 @@ private static String getValue(HttpRequest request, String key) {
 // ... and then call the controller method
 ActionResult result = controller.getGreeting(getValue(request, "name"), getInteger(getValue(request, "age")));
 ```
+
+This is effectively the same code you'd write by hand. Take special note of the `getValue` method. If the source of the data isn't specified with a `@From*` annotation, it will look through each data source one after the other until a match is found. This logic is already present in the current implementation, although it's highly recommended for the absolutely best performance to always specify the source. This is especially important when the value provides security information, like an authentication header - you probably wouldn't want to allow such a value to be overridden with a query string, for example.
+
+One piece of functionality you'd lose using generated code is the ability to set private backing fields. Technically private fields and setters could be set reflectively by generating code to set them reflectively, but this feels like it's s step back. To me, I think dumping this functionality is justifiable.
+
+I am really excited to pursue this idea. It has the potential to make it extremely simple to generate blisteringly fast code.
