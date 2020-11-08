@@ -45,3 +45,6 @@ This is effectively the same code you'd write by hand. Take special note of the 
 One piece of functionality you'd lose using generated code is the ability to set private backing fields. Technically private fields and setters could be set reflectively by generating code to set them reflectively, but this feels like it's s step back. To me, I think dumping this functionality is justifiable.
 
 I am really excited to pursue this idea. It has the potential to make it extremely simple to generate blisteringly fast code.
+
+Update 11/08/2020
+I've already made really good progress in just a couple days. At this point all primitives, boxed types, Java 8 date types, BigInteger, BigDecimal, and UUIDs are using compile time code generation to avoid the model binder. I started making similar progress on WebSockets but realized I need significantly better unit test coverage there. I almost want to wait in WebSockets to get binding complex types. I even think there might be a way to support nested complex types without too much work. I feel like I should be done soon.
